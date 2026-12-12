@@ -2,6 +2,16 @@ from sudoku_solver.model.cell import Cell, DIGITS
 from typing import Self
 
 
+def _check_index(i: int, name: str) -> None:
+    if not 0 <= i < 9:
+        raise IndexError(f"{name} must be between 0-8, received {i}")
+
+
+def _check_pos(row: int, col: int) -> None:
+    _check_index(row, "row")
+    _check_index(col, "col")
+
+
 class Board:
     def __init__(self):
         self.grid = [[Cell() for _ in range(9)] for _ in range(9)]
