@@ -3,16 +3,36 @@ from typing import Self
 
 
 def _check_index(i: int, name: str) -> None:
+    """
+    Check whether an index is within range 0-8. Raises IndexError if not.
+
+    :param i: Index to be checked.
+    :param name: Name of parameter being checked.
+    :raises IndexError: Index out of range.
+    """
     if not 0 <= i < 9:
         raise IndexError(f"{name} must be between 0-8, received {i}")
 
 
 def _check_pos(row: int, col: int) -> None:
+    """
+    Check whether a position is valid on the board. Raises IndexError if not.
+
+    :param row: Row to be checked.
+    :param col: Column to be checked.
+    :raises IndexError: Index out of range.
+    """
     _check_index(row, "row")
     _check_index(col, "col")
 
 
 class Board:
+    """
+    A sudoku board representation.
+
+    :ivar grid: The grid of cells on a sudoku board.
+    :vartype grid: list[list[Cell]]
+    """
     def __init__(self):
         self.grid = [[Cell() for _ in range(9)] for _ in range(9)]
 
@@ -34,16 +54,17 @@ class Board:
                 board_string += "*" if value == 0 else str(value)
         return board_string
 
-    def _check_index(self, i: int, name: str) -> None:
-        if not 0 <= i < 9:
-            raise IndexError(f"{name} must be between 0-8, received {i}")
-
-    def _check_pos(self, row: int, col: int) -> None:
-        self._check_index(row, "row")
-        self._check_index(col, "col")
-
     @classmethod
     def from_string(cls, puzzle_string: str) -> Self:
+        """
+        Generate a Board object from a puzzle string. 0 means an empty cell. Any
+        other digit becomes a given.
+
+        :param puzzle_string: 81-length puzzle string to be parsed.
+        :return: A Board object with Cells filled based on the puzzle string.
+        :raises ValueError: If the string is not 81 characters long or when
+                            non-numeric characters exist.
+        """
         board = cls()
         puzzle_len = len(puzzle_string)
         if puzzle_len != 81:
@@ -62,11 +83,28 @@ class Board:
         return board
 
     def get(self, row: int, col: int) -> Cell:
-        self._check_pos(row, col)
+        """
+        Get a Cell from the Board.
+
+        :param row: Zero-indexed row of the Cell to be returned.
+        :param col: Zero-indexed column of the Cell to be returned.
+        :return: Cell in position (row, col).
+        :raises IndexError: Index out of range.
+        """
+        _check_pos(row, col)
         return self.grid[row][col]
 
     def set(self, row: int, col: int, value: int) -> None:
-        self._check_pos(row, col)
+        """
+        Place a value and clear candidates in the Cell at (row, col).
+
+        :param row: Zero-indexed row of the Cell to be set.
+        :param col: Zero-indexed column of the Cell to be set.
+        :param value: Value to be set.
+        :raises ValueError: If the Cell is given or if value is not in DIGITS.
+        :raises IndexError: Index out of range.
+        """
+        _check_pos(row, col)
         if self.grid[row][col].is_given:
             raise ValueError("Cannot set a given cell")
         if value not in DIGITS:
@@ -75,22 +113,52 @@ class Board:
         self.grid[row][col].candidates.clear()
 
     def clear(self, row: int, col: int) -> None:
-        self._check_pos(row, col)
+        """
+        Clear Cell value at the given position. Reset candidate list.
+
+        :param row: Zero-indexed row of the Cell to be cleared.
+        :param col: Zero-indexed column of the Cell to be cleared.
+        :raises ValueError: If the Cell is given.
+        :raises IndexError: Index out of range.
+        """
+        _check_pos(row, col)
         if self.grid[row][col].is_given:
             raise ValueError("Cannot clear a given cell")
         self.grid[row][col].value = 0
         self.grid[row][col].candidates = set(DIGITS)
 
     def row(self, row: int) -> list[Cell]:
-        self._check_index(row, "row")
+        """
+        Get a row from the Board.
+
+        :param row: Zero-indexed row to be returned.
+        :return: List of cells in row.
+        :raises IndexError: Index out of range.
+        """
+        _check_index(row, "row")
         return list(self.grid[row])
 
     def col(self, col: int) -> list[Cell]:
-        self._check_index(col, "col")
+        """
+        Get a column from the Board.
+
+        :param col: Zero-indexed column to be returned.
+        :return: List of cells in col.
+        :raises IndexError: Index out of range.
+        """
+        _check_index(col, "col")
         return [self.grid[i][col] for i in range(9)]
 
     def box(self, box: int) -> list[Cell]:
-        self._check_index(box, "box")
+        """
+        Get a box from the Board.
+
+        :param box: Zero-indexed box to be returned. From left to right, then top to
+                    bottom.
+        :return: List of cells in box in row-major order (row by row).
+        :raises IndexError: Index out of range.
+        """
+        _check_index(box, "box")
         row_0 = (box // 3) * 3
         col_0 = (box % 3) * 3
         return [self.grid[i][j] for i in range(row_0, row_0 + 3) for j in
