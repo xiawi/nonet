@@ -1,7 +1,7 @@
 [project]
-name = "sudoku-solver"
+name = "nonet"
 version = "0.1.0"
-description = "Add your description here"
+description = "rule based sudoku solver"
 readme = "README.md"
 authors = [
     { name = "weixiang", email = "yweixiang2000@gmail.com" }
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-sudoku-solver = "sudoku_solver.ui.app:main"
+nonet = "nonet.ui.app:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

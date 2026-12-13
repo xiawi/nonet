@@ -1,4 +1,4 @@
-from sudoku_solver.model.cell import Cell, DIGITS
+from nonet.model.cell import Cell, DIGITS
 from typing import Self
 
 

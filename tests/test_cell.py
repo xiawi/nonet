@@ -1,6 +1,6 @@
 import pytest
 
-from sudoku_solver.model.cell import Cell, DIGITS
+from nonet.model.cell import Cell, DIGITS
 
 
 def test_default_cell_is_empty_with_all_candidates():

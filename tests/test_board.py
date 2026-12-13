@@ -1,7 +1,7 @@
 import pytest
 
-from sudoku_solver.model.board import Board
-from sudoku_solver.model.cell import DIGITS
+from nonet.model.board import Board
+from nonet.model.cell import DIGITS
 
 PUZZLE = (
     "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
