@@ -1,6 +1,6 @@
 import pytest
 
-from nonet.model.board import Board
+from nonet.model.board import Board, SIZE
 from nonet.model.cell import DIGITS
 
 PUZZLE = (
@@ -19,8 +19,8 @@ def board():
 
 def test_default_board_is_empty():
     board = Board()
-    for row in range(9):
-        for col in range(9):
+    for row in range(SIZE):
+        for col in range(SIZE):
             cell = board.get(row, col)
             assert cell.value == 0
             assert cell.candidates == set(DIGITS)
@@ -43,19 +43,21 @@ def test_bad_from_string_raises_value_error(bad):
 
 
 def test_from_string_round_trip(board):
-    rebuilt = "".join(str(board.get(i, j).value) for i in range(9) for j in range(9))
+    rebuilt = "".join(
+        str(board.get(i, j).value) for i in range(SIZE) for j in range(SIZE)
+    )
     assert rebuilt == PUZZLE
 
 
 @pytest.mark.parametrize(
     "row, col",
     [
-        (i, j) for i in range(9) for j in range(9)
+        (i, j) for i in range(SIZE) for j in range(SIZE)
     ],
 )
 def test_get_returns_correct_value(board, row, col):
     cell = board.get(row, col)
-    assert cell.value == int(PUZZLE[col + row * 9])
+    assert cell.value == int(PUZZLE[col + row * SIZE])
 
 
 @pytest.mark.parametrize(
@@ -96,8 +98,8 @@ def test_set_saves_correct_value_and_clears_candidates(row, col, value):
 def test_set_does_not_affect_other_cells(row, col, value):
     board = Board()
     board.set(row, col, value)
-    for i in range(9):
-        for j in range(9):
+    for i in range(SIZE):
+        for j in range(SIZE):
             if i != row or j != col:
                 cell = board.get(i, j)
                 assert cell.value == 0
@@ -205,11 +207,11 @@ def test_clear_given_cell_raises_value_error(board, row, col):
         board.clear(row, col)
 
 
-@pytest.mark.parametrize("row", [i for i in range(9)])
+@pytest.mark.parametrize("row", [i for i in range(SIZE)])
 def test_row_gets_correct_list(board, row):
     cells = board.row(row)
     for i in range(len(cells)):
-        assert cells[i].value == int(PUZZLE[i + row * 9])
+        assert cells[i].value == int(PUZZLE[i + row * SIZE])
 
 
 @pytest.mark.parametrize("row", [-1, 9])
@@ -220,7 +222,7 @@ def test_bad_row_raises_index_error(board, row):
 
 @pytest.mark.parametrize(
     "row",
-    [i for i in range(9)],
+    [i for i in range(SIZE)],
 )
 def test_row_returns_different_list_from_board(board, row):
     assert board.row(row) is not board.grid[row]
@@ -228,12 +230,12 @@ def test_row_returns_different_list_from_board(board, row):
 
 @pytest.mark.parametrize(
     "col",
-    [i for i in range(9)],
+    [i for i in range(SIZE)],
 )
 def test_col_gets_correct_list(board, col):
     cells = board.col(col)
     for i in range(len(cells)):
-        assert cells[i].value == int(PUZZLE[col + i * 9])
+        assert cells[i].value == int(PUZZLE[col + i * SIZE])
 
 
 @pytest.mark.parametrize("col", [-1, 9])
@@ -244,7 +246,7 @@ def test_bad_col_raises_index_error(board, col):
 
 @pytest.mark.parametrize(
     "box",
-    [i for i in range(9)],
+    [i for i in range(SIZE)],
 )
 def test_box_returns_correct_list(box):
     board = Board.from_string(BOX_PUZZLE)
