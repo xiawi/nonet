@@ -1,6 +1,8 @@
 from nonet.model.cell import Cell, DIGITS
 from typing import Self
 
+SIZE = 9
+
 
 def _check_index(i: int, name: str) -> None:
     """
@@ -10,7 +12,7 @@ def _check_index(i: int, name: str) -> None:
     :param name: Name of parameter being checked.
     :raises IndexError: Index out of range.
     """
-    if not 0 <= i < 9:
+    if not 0 <= i < SIZE:
         raise IndexError(f"{name} must be between 0-8, received {i}")
 
 
@@ -33,18 +35,19 @@ class Board:
     :ivar grid: The grid of cells on a sudoku board.
     :vartype grid: list[list[Cell]]
     """
+
     def __init__(self):
-        self.grid = [[Cell() for _ in range(9)] for _ in range(9)]
+        self.grid = [[Cell() for _ in range(SIZE)] for _ in range(SIZE)]
 
     def __str__(self):
         board_string = ""
-        for i in range(9):
+        for i in range(SIZE):
             if i != 0:
                 if i % 3 == 0:
                     board_string += "\n-----+-----+-----\n"
                 else:
                     board_string += "\n"
-            for j in range(9):
+            for j in range(SIZE):
                 if j != 0:
                     if j % 3 == 0:
                         board_string += "|"
@@ -67,7 +70,7 @@ class Board:
         """
         board = cls()
         puzzle_len = len(puzzle_string)
-        if puzzle_len != 81:
+        if puzzle_len != SIZE * SIZE:
             raise ValueError(
                 f"from_string takes exactly 81 characters, received {puzzle_len}",
             )
@@ -76,9 +79,9 @@ class Board:
                 f"from_string takes only digits, received "
                 f"{set(puzzle_string) - set("0123456789")}",
             )
-        for i in range(9):
-            for j in range(9):
-                value = int(puzzle_string[i * 9 + j])
+        for i in range(SIZE):
+            for j in range(SIZE):
+                value = int(puzzle_string[i * SIZE + j])
                 board.grid[i][j] = Cell(value, value != 0)
         return board
 
@@ -147,7 +150,7 @@ class Board:
         :raises IndexError: Index out of range.
         """
         _check_index(col, "col")
-        return [self.grid[i][col] for i in range(9)]
+        return [self.grid[i][col] for i in range(SIZE)]
 
     def box(self, box: int) -> list[Cell]:
         """
