@@ -16,7 +16,7 @@ def test_zero_given_value_raises_value_error():
 
 
 @pytest.mark.parametrize("bad", [-1, 10, 42])
-def test_invalid_values_raise(bad):
+def test_invalid_values_raise_value_error(bad):
     with pytest.raises(ValueError):
         Cell(bad)
 
