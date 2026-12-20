@@ -11,6 +11,7 @@ class BoardViewModel:
         self.refresh()
 
     def select(self, row, col) -> None:
+        Board.check_pos(row, col)
         self.selected = (row, col)
         self.refresh()
 
