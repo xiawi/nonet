@@ -20,7 +20,7 @@ class BoardViewModel:
             cell = self._board.get(row, col)
             if not cell.is_given:
                 self._board.set(row, col, digit)
-        self.refresh()
+                self.refresh()
 
     def erase(self) -> None:
         if self.selected is not None:
@@ -28,7 +28,7 @@ class BoardViewModel:
             cell = self._board.get(row, col)
             if not cell.is_given:
                 self._board.clear(row, col)
-        self.refresh()
+                self.refresh()
 
     def refresh(self) -> None:
         for row in range(SIZE):
