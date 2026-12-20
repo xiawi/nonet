@@ -16,18 +16,6 @@ def _check_index(i: int, name: str) -> None:
         raise IndexError(f"{name} must be between 0-8, received {i}")
 
 
-def _check_pos(row: int, col: int) -> None:
-    """
-    Check whether a position is valid on the board. Raises IndexError if not.
-
-    :param row: Row to be checked.
-    :param col: Column to be checked.
-    :raises IndexError: Index out of range.
-    """
-    _check_index(row, "row")
-    _check_index(col, "col")
-
-
 class Board:
     """
     A sudoku board representation.
@@ -56,6 +44,18 @@ class Board:
                 value = self.get(i, j).value
                 board_string += "*" if value == 0 else str(value)
         return board_string
+
+    @staticmethod
+    def check_pos(row: int, col: int) -> None:
+        """
+        Check whether a position is valid on the board. Raises IndexError if not.
+
+        :param row: Row to be checked.
+        :param col: Column to be checked.
+        :raises IndexError: Index out of range.
+        """
+        _check_index(row, "row")
+        _check_index(col, "col")
 
     @classmethod
     def from_string(cls, puzzle_string: str) -> Self:
@@ -94,7 +94,7 @@ class Board:
         :return: Cell in position (row, col).
         :raises IndexError: Index out of range.
         """
-        _check_pos(row, col)
+        Board.check_pos(row, col)
         return self.grid[row][col]
 
     def set(self, row: int, col: int, value: int) -> None:
@@ -107,7 +107,7 @@ class Board:
         :raises ValueError: If the Cell is given or if value is not in DIGITS.
         :raises IndexError: Index out of range.
         """
-        _check_pos(row, col)
+        Board.check_pos(row, col)
         if self.grid[row][col].is_given:
             raise ValueError("Cannot set a given cell")
         if value not in DIGITS:
@@ -124,7 +124,7 @@ class Board:
         :raises ValueError: If the Cell is given.
         :raises IndexError: Index out of range.
         """
-        _check_pos(row, col)
+        Board.check_pos(row, col)
         if self.grid[row][col].is_given:
             raise ValueError("Cannot clear a given cell")
         self.grid[row][col].value = 0
