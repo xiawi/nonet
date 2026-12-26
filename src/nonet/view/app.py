@@ -1,7 +1,16 @@
 from nicegui import ui
+from nonet.model.board import Board
+from nonet.view.board_view import BoardView
+from nonet.viewmodel.board_view_model import BoardViewModel
+
 
 def root() -> None:
-    ui.label("Hello World!")
+    board = Board.from_string(
+        "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+    )
+    vm = BoardViewModel(board)
+    BoardView(vm)
+
 
 def main() -> None:
     ui.run(root, reload=False)
