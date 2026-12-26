@@ -1,6 +1,8 @@
+import logging
 from nonet.model.cell import Cell, DIGITS
 from typing import Self
 
+logger = logging.getLogger(__name__)
 SIZE = 9
 
 
@@ -112,6 +114,7 @@ class Board:
             raise ValueError("Cannot set a given cell")
         if value not in DIGITS:
             raise ValueError(f"Cell value can only be set to 1-9, received {value}")
+        logger.debug("Setting Cell at (%d, %d) to %d", row, col, value)
         self.grid[row][col].value = value
         self.grid[row][col].candidates.clear()
 
@@ -127,6 +130,7 @@ class Board:
         Board.check_pos(row, col)
         if self.grid[row][col].is_given:
             raise ValueError("Cannot clear a given cell")
+        logger.debug("Clearing Cell at (%d, %d)", row, col)
         self.grid[row][col].value = 0
         self.grid[row][col].candidates = set(DIGITS)
 

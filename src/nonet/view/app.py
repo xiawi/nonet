@@ -1,4 +1,6 @@
+import logging
 from nicegui import ui
+from nonet.logging_config import configure_logging
 from nonet.model.board import Board
 from nonet.view.board_view import BoardView
 from nonet.viewmodel.board_view_model import BoardViewModel
@@ -13,4 +15,5 @@ def root() -> None:
 
 
 def main() -> None:
+    configure_logging(logging.INFO)
     ui.run(root, reload=False)
