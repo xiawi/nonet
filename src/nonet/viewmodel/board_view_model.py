@@ -11,11 +11,20 @@ class BoardViewModel:
         self.refresh()
 
     def select(self, row, col) -> None:
+        """
+        Select the cell at the given row, col.
+        :param row: Row of cell to be selected.
+        :param col: Column of cell to be selected.
+        """
         Board.check_pos(row, col)
         self.selected = (row, col)
         self.refresh()
 
     def enter(self, digit: int) -> None:
+        """
+        Enter digit into selected cell. If selected cell is given, do nothing.
+        :param digit: Digit to be entered into selected cell.
+        """
         if self.selected is not None:
             row, col = self.selected
             cell = self._board.get(row, col)
@@ -24,6 +33,10 @@ class BoardViewModel:
                 self.refresh()
 
     def erase(self) -> None:
+        """
+        Erase digit from selected cell if applicable. If selected cell is given,
+        do nothing.
+        """
         if self.selected is not None:
             row, col = self.selected
             cell = self._board.get(row, col)
