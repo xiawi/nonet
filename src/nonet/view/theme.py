@@ -3,7 +3,8 @@ from nicegui import ui
 DEFAULT_THEME = {
     "cell-size": "40px",
     "cell-border": "#999999",
-    "box-border": "#333333"
+    "box-border": "#333333",
+    "cell-selected-bg": "#bfdbfe",
 }
 
 BASE_CSS = """
@@ -16,6 +17,17 @@ BASE_CSS = """
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+}
+
+.cell-highlight {
+    position: absolute;
+    inset: 0;
+    background: var(--cell-selected-bg);
+}
+
+.cell-text {
+    position: relative;
 }
 
 .box-top    { border-top:    2px solid var(--box-border); }
