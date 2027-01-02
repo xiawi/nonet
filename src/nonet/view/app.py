@@ -16,4 +16,4 @@ def root() -> None:
 
 def main() -> None:
     configure_logging(logging.INFO)
-    ui.run(root, reload=False)
+    ui.run(root, reload=False, native=True)
