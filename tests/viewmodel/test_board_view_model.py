@@ -1,7 +1,6 @@
 import pytest
 
 from nonet.model.board import Board, SIZE
-from nonet.model.cell import DIGITS
 from nonet.viewmodel.board_view_model import BoardViewModel
 
 PUZZLE = (
