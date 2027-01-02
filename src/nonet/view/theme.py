@@ -24,7 +24,7 @@ BASE_CSS = """
 .box-right  { border-right:  2px solid var(--box-border); }
 """
 
-def _root_block(theme: dict[str, str]) -> str:
+def root_block(theme: dict[str, str]) -> str:
     root = ":root {"
     for name, value in theme.items():
         root += " --"
@@ -36,4 +36,4 @@ def _root_block(theme: dict[str, str]) -> str:
     return root
 
 def apply_theme(theme: dict[str, str]) -> None:
-    ui.add_css(_root_block(theme) + BASE_CSS)
+    ui.add_css(root_block(theme) + BASE_CSS)
