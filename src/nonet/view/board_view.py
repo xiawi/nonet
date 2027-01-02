@@ -1,5 +1,6 @@
-from nicegui import ui
+from nicegui import ui, events
 
+from nonet.model.cell import DIGITS
 from nonet.viewmodel.board_view_model import BoardViewModel
 from nonet.model.board import SIZE
 
@@ -20,6 +21,7 @@ def _box_classes(row: int, col: int) -> str:
 class BoardView:
     def __init__(self, vm: BoardViewModel):
         self._vm = vm
+        ui.keyboard(on_key=self._on_key)
         self._build()
 
     def _build(self) -> None:
@@ -35,3 +37,12 @@ class BoardView:
                         ).bind_visibility_from(cell_vm, "is_selected")
                         ui.label().classes("cell-text").bind_text_from(cell_vm, "text")
                     cell_div.on("click", lambda r=row, c=col: self._vm.select(r, c))
+
+    def _on_key(self, e: events.KeyEventArguments):
+        if not e.action.keydown:
+            return
+        number = e.key.number
+        if number is not None and number in DIGITS:
+            self._vm.enter(number)
+        elif e.key.backspace or e.key.delete:
+            self._vm.erase()
